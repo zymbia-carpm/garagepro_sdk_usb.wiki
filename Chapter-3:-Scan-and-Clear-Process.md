@@ -1,4 +1,4 @@
-After successful authentication, all the public classes and functions are available to you for implementation. This chapter explains how to run an advanced full scan and full clear codes process. Please make sure that [Chapter 2: Authentication](https://github.com/zymbia-carpm/garagepro_sdk/wiki/Chapter-2:-Authentication) is implemented and the SDK is authenticated successfully before you proceed with this chapter.  
+After successful authentication, all the public classes and functions are available to you for implementation. This chapter explains how to run an advanced full scan and full clear codes process. Please make sure that [Chapter 2: Authentication](https://github.com/zymbia-carpm/garagepro_sdk_usb/wiki/Chapter-2:-Authentication) is implemented and the SDK is authenticated successfully before you proceed with this chapter.  
 
 This chapter is divided into two modules - Scan Process and Clear Codes Process  
 
@@ -10,70 +10,7 @@ This chapter is divided into two modules - Scan Process and Clear Codes Process
 There is only one parameter required to instatiate **'GProScanProcess'** class - 
 1. **Context** -> Pass the activity context in which this class is instantiated and used.  
 
-### Step 2: Initialize Activity Launchers
-    private ActivityResultLauncher<Intent> mBtResultLauncher;
-    private ActivityResultLauncher<Intent> mSettingsResultLauncher;
-    private String mKeyType;
-    .
-    .
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        ....
-        ..
-        mKeyType = <GlobalStaticKeys.KEY_SCAN> or <GlobalStaticKeys.KEY_CLEAR>;
-        initializeActivityLaunchers();
-    }
-    
-    private void initializeActivityLaunchers() {
-        mBtResultLauncher = registerForActivityResult(
-                new ActivityResultContracts.StartActivityForResult(),
-                result -> {
-                    if (result.getResultCode() == Activity.RESULT_OK) {
-                        Log.i(TAG, "Bluetooth Enabled!");
-                        if (mGProScanProcess != null)
-                            mGProScanProcess.checkPermissions();
-                    } else {
-                        Log.i(TAG, "Bluetooth NOT Enabled!");
-                        onPermissionFailure(mKeyType, "Your bluetooth is not ENABLED!");
-                    }
-                }
-        );
-
-        mSettingsResultLauncher = registerForActivityResult(
-                new ActivityResultContracts.StartActivityForResult(),
-                result -> {
-                    if (result.getResultCode() == Activity.RESULT_OK) {
-                        Log.i(TAG, "Permission given!");
-                        if (mGProScanProcess != null)
-                            mGProScanProcess.checkPermissions();
-                    } else {
-                        Log.i(TAG, "Permission denied!");
-                        onPermissionFailure(mKeyType, "Near by devices, bluetooth and location permissions needed for searching and connecting with OBDII scanner.");
-                    }
-                }
-        );
-    }
-
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        mGProScanProcess.onRequestPermissionsResult(requestCode, permissions, grantResults);
-    }
-
-First create two global ActivityResultLauncher objects - 
-1. **mBtResultLauncher** -> This result launcher is to get activity result callback when the SDK checks if the bluetooth is enabled on the device or not.
-2. **mSettingsResultLauncher** -> This result launcher is to get activity result callback when the SDK opens device settings page to let the user enable the location and near by devices permissions, so that the SDK is able to connect to the scanner.  
-
-Then create one global String variable - 
-1. **mKeyType** -> This variable contains the key as to which process is initiated  
-Scan Process = GlobalStaticKeys.KEY_SCAN  
-Clear Codes Process =  GlobalStaticKeys.KEY_CLEAR  
-
-In the onCreate() function of your activity, please initialize **mKeyType** variable and call **initializeActivityLaunchers()** function before you start with the scan process or clear codes process.  
-*NOTE - Please copy the above **initializeActivityLaunchers()** function and **onRequestPermissionsResult()** as it is in your activity.*  
-
-### Step 3: Call **'initScan(String makeName, String registrationNumber, String jobCardId)'** function
+### Step 2: Call **'initScan(String makeName, String registrationNumber, String jobCardId)'** function
     String makeName = <Make/Manufacturer Name>;
     String registrationNumber = <Registration Number/License Plate Number>;
     String jobCardId = <Unique Job Card ID>;
@@ -85,12 +22,11 @@ Parameters required for calling **'initScan(...)'** function are -
 
 When you call the **'initScan(...)'** function, the SDK will perform a series of checks and steps before the scan starts - 
 1. **Authentication Check** -> The scan process begins with an authentication check to ensure that the user is authorized to access the GaragePro SDK functionalities.
-2. **Permissions Check** -> The SDK initiates checks for location and nearby devices permissions. These permissions are crucial for identifying and connecting to nearby Bluetooth scanners. If the required permissions are not granted by the user, the process halts and returns a failure callback. Permission dialogs and their callbacks are handled by the SDK itself.
-3. **Bluetooth Status Check** -> After obtaining necessary permissions, the SDK checks the Bluetooth status on the device. If Bluetooth is disabled, the SDK prompts the user to enable Bluetooth before proceeding further.
-4. **Connect to Bluetooth Scanner** -> Once Bluetooth is enabled, the SDK opens a Bluetooth OBDII scanners dialog, displaying a list of available OBDII scanners. The user selects a scanner from the list and initiates the connection process by pressing **'Connect'**.
-5. **Start Scanning Process** -> Upon successful connection to the selected scanner, the SDK begins the scanning process. It retrieves real-time data, trouble codes, and vehicle information from various systems like Engine, ABS, SRS, and more.  
+2. **Permissions Check** -> The SDK initiates checks for usb permissions. If the required permissions are not granted by the user, the process halts and returns a failure callback. Permission dialogs and their callbacks are handled by the SDK itself.
+3. **Connect to USB Scanner** -> Once permissions are granted, the SDK opens a OBDII scanners dialog, displaying a list of available OBDII scanners. The user selects a scanner from the list and initiates the connection process by pressing **'Connect'**.
+4. **Start Scanning Process** -> Upon successful connection to the selected scanner, the SDK begins the scanning process. It retrieves real-time data, trouble codes, and vehicle information from various systems like Engine, ABS, SRS, and more.  
 
-### Step 4: Implement **'GProScanListener'** Listener
+### Step 3: Implement **'GProScanListener'** Listener
 After the scan process stops, the SDK utilizes callback functions to provide feedback and handle various scenarios:  
 
     public class YourActivity extends AppCompatActivity implements GProScanListener {
@@ -106,19 +42,7 @@ After the scan process stops, the SDK utilizes callback functions to provide fee
     @Override
     public void onPermissionRequest(String scanOrClear, int requestCode) {
         Log.d(TAG, "Permission request: " + scanOrClear + ": " + requestCode);
-        // Copy the below code as it is
-        runOnUiThread(() -> {
-            if (requestCode == GlobalStaticKeys.RC_ENABLE_BT) {
-                Intent enableBtIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
-                mBtResultLauncher.launch(enableBtIntent);
-            } else if (requestCode == GlobalStaticKeys.RC_ENABLE_LOCATION) {
-                Intent intent = new Intent();
-                intent.setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                Uri uri = Uri.fromParts("package", MainActivity.this.getPackageName(), null);
-                intent.setData(uri);
-                mSettingsResultLauncher.launch(intent);
-            }
-        });
+        // No implementation needed
     }
 
     @Override
@@ -168,15 +92,12 @@ After the scan process stops, the SDK utilizes callback functions to provide fee
 
 Implementing these callback functions in your application allows you to handle different scenarios gracefully and provide appropriate feedback to the user throughout the scan process.  
 
->Note - For changes in version 17 (0.1.7), please visit [Version 17 (0.1.7) Release Notes](https://github.com/zymbia-carpm/garagepro_sdk/wiki/Chapter-6:-Module-wise-Scan-and-Clear-Process-%E2%80%90-Version-17-(0.1.7)-update).
-
 There are other callback functions also which are specific to the clear process, we will discuss those in the next module which is Clear Codes Process.  
 
 ## Module 2: Clear Codes Process
 
 ### Step 1: Same as Scan Process
-### Step 2: Same as Scan Process
-### Step 3: Call **'initClearCodes(String makeName, String registrationNumber, String jobCardId)'** function
+### Step 2: Call **'initClearCodes(String makeName, String registrationNumber, String jobCardId)'** function
     String makeName = <Make/Manufacturer Name>;
     String registrationNumber = <Registration Number/License Plate Number>;
     String jobCardId = <Unique Job Card ID>;
@@ -188,7 +109,7 @@ Parameters required for calling **'initClearCodes(...)'** function are -
 
 When you call the **'initClearCodes(...)'** function, the SDK will perform a series of checks and steps before the clear process starts which are same as the scan process.   
 
-### Step 4: Implement **'GProScanListener'** Listener
+### Step 3: Implement **'GProScanListener'** Listener
 All the callback functions implemented for scan process will remain the same in clear codes process as well. There are few of the callback functions which are specific to the clear codes process which are -  
 
     @Override
@@ -216,8 +137,6 @@ All the callback functions implemented for scan process will remain the same in 
         // percentCompletion value will range from 0 - 100
     }
 
->Note - For changes in version 17 (0.1.7), please visit [Version 17 (0.1.7) Release Notes](https://github.com/zymbia-carpm/garagepro_sdk/wiki/Chapter-6:-Module-wise-Scan-and-Clear-Process-%E2%80%90-Version-17-(0.1.7)-update).
-
   
 ## Additional Functions
 There are a few additional functions available in scan and clear codes process -  
@@ -230,10 +149,7 @@ There are a few additional functions available in scan and clear codes process -
     // Can be used if the process gets stuck somehow, or the progress completion is not updating
     gProScanProcess.abruptEndClearCodes();
 
-    // This function can be used to select bluetooth scanner manually. This will reset any existing connection.
+    // This function can be used to select scanner manually. This will reset any existing connection.
     // Can be used if user has changed scanner or is having trouble to connect to the scanner, he can manually select the scanner from here
     gProScanProcess.selectScanner();
-
-
->Note - selectScanner() function is only available in version 24 (0.2.4) and above
     
