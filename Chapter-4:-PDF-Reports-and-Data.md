@@ -109,3 +109,1031 @@ This API is used to get the complete history for the signed user.
     
     // Query Parameter
     offset => number (Optional)
+
+### 5. Sample JSON response - 
+{
+    "license_plate": "Hyundai3289Scan",
+    "report_url": "https://carpminspectionreports.s3.amazonaws.com/mechanic/reports/reports/006/365/962/original/_Hyundai3289Scan_1771228850.pdf?1771228855",
+    "car_company": "Hyundai",
+    "status": 1,
+    "time": "2026-02-16T13:30:55.546+05:30",
+    "mechanic_name": null,
+    "mechanic_email": "ankit+usb@carpm.in",
+    "vin": null,
+    "mil_status": false,
+    "scan_ended": "automatic_success",
+    "faulty_modules": [
+        "Engine",
+        "Transmission",
+        "ABS",
+        "BCM",
+        "EPS",
+        "4WD",
+        "Airbag",
+        "Battery Management Controller (BMC)",
+        "Vehicle Management Control Unit (VMCU)",
+        "Low voltage DC converter (LDC)",
+        "Tyre pressure monitoring system(TPMS)",
+        "Immobilizer",
+        "HVAC",
+        "Others"
+    ],
+    "non_faulty_modules": [
+        null,
+        "Smart Junction Box (SJB)",
+        "Instrument Cluster"
+    ],
+    "code_details": [
+        {
+            "dtc": "P0123",
+            "meaning": "Throttle/Pedal Position Sensor/Switch A Circuit High Input",
+            "module": "Engine",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0123 indicates that there is an issue with the circuit that controls the throttle position sensor or switch for pedal A. This may cause the engine to run poorly or not start at all."
+            ],
+            "causes": [
+                "Faulty throttle position sensor or switch",
+                "Short circuit in the wiring or connections",
+                "Loose or corroded electrical connections",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty throttle position sensor or switch",
+                "Check and repair any damaged wiring or connections",
+                "Tighten or clean any loose or corroded electrical connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Reduced engine power or acceleration",
+                "Illuminated check engine light",
+                "Difficulty starting the engine",
+                "Stalling or rough idling"
+            ]
+        },
+        {
+            "dtc": "P0505",
+            "meaning": "Idle Control System Malfunction",
+            "module": "Engine",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0505 indicates that there is an issue with the Idle Control System. This may cause the engine to perform poorly at an idle or stall altogether."
+            ],
+            "causes": [
+                "Malfunctioning Idle Air Control (IAC) valve",
+                "Dirty or clogged throttle body",
+                "Vacuum leaks in the intake manifold or hoses",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the Idle Air Control (IAC) valve",
+                "Clean or replace the throttle body",
+                "Check and repair any vacuum leaks in the intake manifold or hoses",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Engine stalls or runs poorly at an idle",
+                "Illuminated check engine light",
+                "Fluctuating idle speed",
+                "Rough idle or stalling when coming to a stop"
+            ]
+        },
+        {
+            "dtc": "P0500",
+            "meaning": "Vehicle Speed Sensor Malfunction",
+            "module": "Engine",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0500 indicates that there is an issue with the vehicle speed sensor. This may cause the speedometer to not work properly and can also cause issues with the transmission shifting."
+            ],
+            "causes": [
+                "Faulty vehicle speed sensor",
+                "Damaged or corroded wiring connections to the sensor",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty vehicle speed sensor",
+                "Check and repair any damaged or corroded wiring connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Speedometer not working or giving incorrect readings",
+                "Transmission shifting issues",
+                "Illuminated check engine light"
+            ]
+        },
+        {
+            "dtc": "P0123",
+            "meaning": "Throttle/Pedal Position Sensor/Switch A Circuit High Input",
+            "module": "Transmission",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0123 indicates that there is an issue with the circuit that controls the throttle position sensor or switch for pedal A. This may cause the engine to run poorly or not start at all."
+            ],
+            "causes": [
+                "Faulty throttle position sensor or switch",
+                "Short circuit in the wiring or connections",
+                "Loose or corroded electrical connections",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty throttle position sensor or switch",
+                "Check and repair any damaged wiring or connections",
+                "Tighten or clean any loose or corroded electrical connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Reduced engine power or acceleration",
+                "Illuminated check engine light",
+                "Difficulty starting the engine",
+                "Stalling or rough idling"
+            ]
+        },
+        {
+            "dtc": "P0505",
+            "meaning": "Idle Control System Malfunction",
+            "module": "Transmission",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0505 indicates that there is an issue with the Idle Control System. This may cause the engine to perform poorly at an idle or stall altogether."
+            ],
+            "causes": [
+                "Malfunctioning Idle Air Control (IAC) valve",
+                "Dirty or clogged throttle body",
+                "Vacuum leaks in the intake manifold or hoses",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the Idle Air Control (IAC) valve",
+                "Clean or replace the throttle body",
+                "Check and repair any vacuum leaks in the intake manifold or hoses",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Engine stalls or runs poorly at an idle",
+                "Illuminated check engine light",
+                "Fluctuating idle speed",
+                "Rough idle or stalling when coming to a stop"
+            ]
+        },
+        {
+            "dtc": "P0500",
+            "meaning": "Vehicle Speed Sensor Malfunction",
+            "module": "Transmission",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0500 indicates that there is an issue with the vehicle speed sensor. This may cause the speedometer to not work properly and can also cause issues with the transmission shifting."
+            ],
+            "causes": [
+                "Faulty vehicle speed sensor",
+                "Damaged or corroded wiring connections to the sensor",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty vehicle speed sensor",
+                "Check and repair any damaged or corroded wiring connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Speedometer not working or giving incorrect readings",
+                "Transmission shifting issues",
+                "Illuminated check engine light"
+            ]
+        },
+        {
+            "dtc": "P0123",
+            "meaning": "Throttle/Pedal Position Sensor/Switch A Circuit High Input",
+            "module": "ABS",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0123 indicates that there is an issue with the circuit that controls the throttle position sensor or switch for pedal A. This may cause the engine to run poorly or not start at all."
+            ],
+            "causes": [
+                "Faulty throttle position sensor or switch",
+                "Short circuit in the wiring or connections",
+                "Loose or corroded electrical connections",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty throttle position sensor or switch",
+                "Check and repair any damaged wiring or connections",
+                "Tighten or clean any loose or corroded electrical connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Reduced engine power or acceleration",
+                "Illuminated check engine light",
+                "Difficulty starting the engine",
+                "Stalling or rough idling"
+            ]
+        },
+        {
+            "dtc": "P0505",
+            "meaning": "Idle Control System Malfunction",
+            "module": "ABS",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0505 indicates that there is an issue with the Idle Control System. This may cause the engine to perform poorly at an idle or stall altogether."
+            ],
+            "causes": [
+                "Malfunctioning Idle Air Control (IAC) valve",
+                "Dirty or clogged throttle body",
+                "Vacuum leaks in the intake manifold or hoses",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the Idle Air Control (IAC) valve",
+                "Clean or replace the throttle body",
+                "Check and repair any vacuum leaks in the intake manifold or hoses",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Engine stalls or runs poorly at an idle",
+                "Illuminated check engine light",
+                "Fluctuating idle speed",
+                "Rough idle or stalling when coming to a stop"
+            ]
+        },
+        {
+            "dtc": "P0500",
+            "meaning": "Vehicle Speed Sensor Malfunction",
+            "module": "ABS",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0500 indicates that there is an issue with the vehicle speed sensor. This may cause the speedometer to not work properly and can also cause issues with the transmission shifting."
+            ],
+            "causes": [
+                "Faulty vehicle speed sensor",
+                "Damaged or corroded wiring connections to the sensor",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty vehicle speed sensor",
+                "Check and repair any damaged or corroded wiring connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Speedometer not working or giving incorrect readings",
+                "Transmission shifting issues",
+                "Illuminated check engine light"
+            ]
+        },
+        {
+            "dtc": "P0123",
+            "meaning": "Throttle/Pedal Position Sensor/Switch A Circuit High Input",
+            "module": "BCM",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0123 indicates that there is an issue with the circuit that controls the throttle position sensor or switch for pedal A. This may cause the engine to run poorly or not start at all."
+            ],
+            "causes": [
+                "Faulty throttle position sensor or switch",
+                "Short circuit in the wiring or connections",
+                "Loose or corroded electrical connections",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty throttle position sensor or switch",
+                "Check and repair any damaged wiring or connections",
+                "Tighten or clean any loose or corroded electrical connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Reduced engine power or acceleration",
+                "Illuminated check engine light",
+                "Difficulty starting the engine",
+                "Stalling or rough idling"
+            ]
+        },
+        {
+            "dtc": "P0505",
+            "meaning": "Idle Control System Malfunction",
+            "module": "BCM",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0505 indicates that there is an issue with the Idle Control System. This may cause the engine to perform poorly at an idle or stall altogether."
+            ],
+            "causes": [
+                "Malfunctioning Idle Air Control (IAC) valve",
+                "Dirty or clogged throttle body",
+                "Vacuum leaks in the intake manifold or hoses",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the Idle Air Control (IAC) valve",
+                "Clean or replace the throttle body",
+                "Check and repair any vacuum leaks in the intake manifold or hoses",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Engine stalls or runs poorly at an idle",
+                "Illuminated check engine light",
+                "Fluctuating idle speed",
+                "Rough idle or stalling when coming to a stop"
+            ]
+        },
+        {
+            "dtc": "P0500",
+            "meaning": "Vehicle Speed Sensor Malfunction",
+            "module": "BCM",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0500 indicates that there is an issue with the vehicle speed sensor. This may cause the speedometer to not work properly and can also cause issues with the transmission shifting."
+            ],
+            "causes": [
+                "Faulty vehicle speed sensor",
+                "Damaged or corroded wiring connections to the sensor",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty vehicle speed sensor",
+                "Check and repair any damaged or corroded wiring connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Speedometer not working or giving incorrect readings",
+                "Transmission shifting issues",
+                "Illuminated check engine light"
+            ]
+        },
+        {
+            "dtc": "P0123",
+            "meaning": "Throttle/Pedal Position Sensor/Switch A Circuit High Input",
+            "module": "EPS",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0123 indicates that there is an issue with the circuit that controls the throttle position sensor or switch for pedal A. This may cause the engine to run poorly or not start at all."
+            ],
+            "causes": [
+                "Faulty throttle position sensor or switch",
+                "Short circuit in the wiring or connections",
+                "Loose or corroded electrical connections",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty throttle position sensor or switch",
+                "Check and repair any damaged wiring or connections",
+                "Tighten or clean any loose or corroded electrical connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Reduced engine power or acceleration",
+                "Illuminated check engine light",
+                "Difficulty starting the engine",
+                "Stalling or rough idling"
+            ]
+        },
+        {
+            "dtc": "P0505",
+            "meaning": "Idle Control System Malfunction",
+            "module": "EPS",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0505 indicates that there is an issue with the Idle Control System. This may cause the engine to perform poorly at an idle or stall altogether."
+            ],
+            "causes": [
+                "Malfunctioning Idle Air Control (IAC) valve",
+                "Dirty or clogged throttle body",
+                "Vacuum leaks in the intake manifold or hoses",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the Idle Air Control (IAC) valve",
+                "Clean or replace the throttle body",
+                "Check and repair any vacuum leaks in the intake manifold or hoses",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Engine stalls or runs poorly at an idle",
+                "Illuminated check engine light",
+                "Fluctuating idle speed",
+                "Rough idle or stalling when coming to a stop"
+            ]
+        },
+        {
+            "dtc": "P0500",
+            "meaning": "Vehicle Speed Sensor Malfunction",
+            "module": "EPS",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0500 indicates that there is an issue with the vehicle speed sensor. This may cause the speedometer to not work properly and can also cause issues with the transmission shifting."
+            ],
+            "causes": [
+                "Faulty vehicle speed sensor",
+                "Damaged or corroded wiring connections to the sensor",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty vehicle speed sensor",
+                "Check and repair any damaged or corroded wiring connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Speedometer not working or giving incorrect readings",
+                "Transmission shifting issues",
+                "Illuminated check engine light"
+            ]
+        },
+        {
+            "dtc": "P0123",
+            "meaning": "Throttle/Pedal Position Sensor/Switch A Circuit High Input",
+            "module": "4WD",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0123 indicates that there is an issue with the circuit that controls the throttle position sensor or switch for pedal A. This may cause the engine to run poorly or not start at all."
+            ],
+            "causes": [
+                "Faulty throttle position sensor or switch",
+                "Short circuit in the wiring or connections",
+                "Loose or corroded electrical connections",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty throttle position sensor or switch",
+                "Check and repair any damaged wiring or connections",
+                "Tighten or clean any loose or corroded electrical connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Reduced engine power or acceleration",
+                "Illuminated check engine light",
+                "Difficulty starting the engine",
+                "Stalling or rough idling"
+            ]
+        },
+        {
+            "dtc": "P0123",
+            "meaning": "Throttle/Pedal Position Sensor/Switch A Circuit High Input",
+            "module": "Airbag",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0123 indicates that there is an issue with the circuit that controls the throttle position sensor or switch for pedal A. This may cause the engine to run poorly or not start at all."
+            ],
+            "causes": [
+                "Faulty throttle position sensor or switch",
+                "Short circuit in the wiring or connections",
+                "Loose or corroded electrical connections",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty throttle position sensor or switch",
+                "Check and repair any damaged wiring or connections",
+                "Tighten or clean any loose or corroded electrical connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Reduced engine power or acceleration",
+                "Illuminated check engine light",
+                "Difficulty starting the engine",
+                "Stalling or rough idling"
+            ]
+        },
+        {
+            "dtc": "P0505",
+            "meaning": "Idle Control System Malfunction",
+            "module": "Airbag",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0505 indicates that there is an issue with the Idle Control System. This may cause the engine to perform poorly at an idle or stall altogether."
+            ],
+            "causes": [
+                "Malfunctioning Idle Air Control (IAC) valve",
+                "Dirty or clogged throttle body",
+                "Vacuum leaks in the intake manifold or hoses",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the Idle Air Control (IAC) valve",
+                "Clean or replace the throttle body",
+                "Check and repair any vacuum leaks in the intake manifold or hoses",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Engine stalls or runs poorly at an idle",
+                "Illuminated check engine light",
+                "Fluctuating idle speed",
+                "Rough idle or stalling when coming to a stop"
+            ]
+        },
+        {
+            "dtc": "P0500",
+            "meaning": "Vehicle Speed Sensor Malfunction",
+            "module": "Airbag",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0500 indicates that there is an issue with the vehicle speed sensor. This may cause the speedometer to not work properly and can also cause issues with the transmission shifting."
+            ],
+            "causes": [
+                "Faulty vehicle speed sensor",
+                "Damaged or corroded wiring connections to the sensor",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty vehicle speed sensor",
+                "Check and repair any damaged or corroded wiring connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Speedometer not working or giving incorrect readings",
+                "Transmission shifting issues",
+                "Illuminated check engine light"
+            ]
+        },
+        {
+            "dtc": "P0123",
+            "meaning": "Throttle/Pedal Position Sensor/Switch A Circuit High Input",
+            "module": "Battery Management Controller (BMC)",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0123 indicates that there is an issue with the circuit that controls the throttle position sensor or switch for pedal A. This may cause the engine to run poorly or not start at all."
+            ],
+            "causes": [
+                "Faulty throttle position sensor or switch",
+                "Short circuit in the wiring or connections",
+                "Loose or corroded electrical connections",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty throttle position sensor or switch",
+                "Check and repair any damaged wiring or connections",
+                "Tighten or clean any loose or corroded electrical connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Reduced engine power or acceleration",
+                "Illuminated check engine light",
+                "Difficulty starting the engine",
+                "Stalling or rough idling"
+            ]
+        },
+        {
+            "dtc": "P0505",
+            "meaning": "Idle Control System Malfunction",
+            "module": "Battery Management Controller (BMC)",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0505 indicates that there is an issue with the Idle Control System. This may cause the engine to perform poorly at an idle or stall altogether."
+            ],
+            "causes": [
+                "Malfunctioning Idle Air Control (IAC) valve",
+                "Dirty or clogged throttle body",
+                "Vacuum leaks in the intake manifold or hoses",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the Idle Air Control (IAC) valve",
+                "Clean or replace the throttle body",
+                "Check and repair any vacuum leaks in the intake manifold or hoses",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Engine stalls or runs poorly at an idle",
+                "Illuminated check engine light",
+                "Fluctuating idle speed",
+                "Rough idle or stalling when coming to a stop"
+            ]
+        },
+        {
+            "dtc": "P0500",
+            "meaning": "Vehicle Speed Sensor Malfunction",
+            "module": "Battery Management Controller (BMC)",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0500 indicates that there is an issue with the vehicle speed sensor. This may cause the speedometer to not work properly and can also cause issues with the transmission shifting."
+            ],
+            "causes": [
+                "Faulty vehicle speed sensor",
+                "Damaged or corroded wiring connections to the sensor",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty vehicle speed sensor",
+                "Check and repair any damaged or corroded wiring connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Speedometer not working or giving incorrect readings",
+                "Transmission shifting issues",
+                "Illuminated check engine light"
+            ]
+        },
+        {
+            "dtc": "P0123",
+            "meaning": "Throttle/Pedal Position Sensor/Switch A Circuit High Input",
+            "module": "Vehicle Management Control Unit (VMCU)",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0123 indicates that there is an issue with the circuit that controls the throttle position sensor or switch for pedal A. This may cause the engine to run poorly or not start at all."
+            ],
+            "causes": [
+                "Faulty throttle position sensor or switch",
+                "Short circuit in the wiring or connections",
+                "Loose or corroded electrical connections",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty throttle position sensor or switch",
+                "Check and repair any damaged wiring or connections",
+                "Tighten or clean any loose or corroded electrical connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Reduced engine power or acceleration",
+                "Illuminated check engine light",
+                "Difficulty starting the engine",
+                "Stalling or rough idling"
+            ]
+        },
+        {
+            "dtc": "P0505",
+            "meaning": "Idle Control System Malfunction",
+            "module": "Vehicle Management Control Unit (VMCU)",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0505 indicates that there is an issue with the Idle Control System. This may cause the engine to perform poorly at an idle or stall altogether."
+            ],
+            "causes": [
+                "Malfunctioning Idle Air Control (IAC) valve",
+                "Dirty or clogged throttle body",
+                "Vacuum leaks in the intake manifold or hoses",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the Idle Air Control (IAC) valve",
+                "Clean or replace the throttle body",
+                "Check and repair any vacuum leaks in the intake manifold or hoses",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Engine stalls or runs poorly at an idle",
+                "Illuminated check engine light",
+                "Fluctuating idle speed",
+                "Rough idle or stalling when coming to a stop"
+            ]
+        },
+        {
+            "dtc": "P0500",
+            "meaning": "Vehicle Speed Sensor Malfunction",
+            "module": "Vehicle Management Control Unit (VMCU)",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0500 indicates that there is an issue with the vehicle speed sensor. This may cause the speedometer to not work properly and can also cause issues with the transmission shifting."
+            ],
+            "causes": [
+                "Faulty vehicle speed sensor",
+                "Damaged or corroded wiring connections to the sensor",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty vehicle speed sensor",
+                "Check and repair any damaged or corroded wiring connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Speedometer not working or giving incorrect readings",
+                "Transmission shifting issues",
+                "Illuminated check engine light"
+            ]
+        },
+        {
+            "dtc": "P0123",
+            "meaning": "Throttle/Pedal Position Sensor/Switch A Circuit High Input",
+            "module": "Low voltage DC converter (LDC)",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0123 indicates that there is an issue with the circuit that controls the throttle position sensor or switch for pedal A. This may cause the engine to run poorly or not start at all."
+            ],
+            "causes": [
+                "Faulty throttle position sensor or switch",
+                "Short circuit in the wiring or connections",
+                "Loose or corroded electrical connections",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty throttle position sensor or switch",
+                "Check and repair any damaged wiring or connections",
+                "Tighten or clean any loose or corroded electrical connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Reduced engine power or acceleration",
+                "Illuminated check engine light",
+                "Difficulty starting the engine",
+                "Stalling or rough idling"
+            ]
+        },
+        {
+            "dtc": "P0505",
+            "meaning": "Idle Control System Malfunction",
+            "module": "Low voltage DC converter (LDC)",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0505 indicates that there is an issue with the Idle Control System. This may cause the engine to perform poorly at an idle or stall altogether."
+            ],
+            "causes": [
+                "Malfunctioning Idle Air Control (IAC) valve",
+                "Dirty or clogged throttle body",
+                "Vacuum leaks in the intake manifold or hoses",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the Idle Air Control (IAC) valve",
+                "Clean or replace the throttle body",
+                "Check and repair any vacuum leaks in the intake manifold or hoses",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Engine stalls or runs poorly at an idle",
+                "Illuminated check engine light",
+                "Fluctuating idle speed",
+                "Rough idle or stalling when coming to a stop"
+            ]
+        },
+        {
+            "dtc": "P0500",
+            "meaning": "Vehicle Speed Sensor Malfunction",
+            "module": "Low voltage DC converter (LDC)",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0500 indicates that there is an issue with the vehicle speed sensor. This may cause the speedometer to not work properly and can also cause issues with the transmission shifting."
+            ],
+            "causes": [
+                "Faulty vehicle speed sensor",
+                "Damaged or corroded wiring connections to the sensor",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty vehicle speed sensor",
+                "Check and repair any damaged or corroded wiring connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Speedometer not working or giving incorrect readings",
+                "Transmission shifting issues",
+                "Illuminated check engine light"
+            ]
+        },
+        {
+            "dtc": "P0123",
+            "meaning": "Throttle/Pedal Position Sensor/Switch A Circuit High Input",
+            "module": "Tyre pressure monitoring system(TPMS)",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0123 indicates that there is an issue with the circuit that controls the throttle position sensor or switch for pedal A. This may cause the engine to run poorly or not start at all."
+            ],
+            "causes": [
+                "Faulty throttle position sensor or switch",
+                "Short circuit in the wiring or connections",
+                "Loose or corroded electrical connections",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty throttle position sensor or switch",
+                "Check and repair any damaged wiring or connections",
+                "Tighten or clean any loose or corroded electrical connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Reduced engine power or acceleration",
+                "Illuminated check engine light",
+                "Difficulty starting the engine",
+                "Stalling or rough idling"
+            ]
+        },
+        {
+            "dtc": "P0505",
+            "meaning": "Idle Control System Malfunction",
+            "module": "Tyre pressure monitoring system(TPMS)",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0505 indicates that there is an issue with the Idle Control System. This may cause the engine to perform poorly at an idle or stall altogether."
+            ],
+            "causes": [
+                "Malfunctioning Idle Air Control (IAC) valve",
+                "Dirty or clogged throttle body",
+                "Vacuum leaks in the intake manifold or hoses",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the Idle Air Control (IAC) valve",
+                "Clean or replace the throttle body",
+                "Check and repair any vacuum leaks in the intake manifold or hoses",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Engine stalls or runs poorly at an idle",
+                "Illuminated check engine light",
+                "Fluctuating idle speed",
+                "Rough idle or stalling when coming to a stop"
+            ]
+        },
+        {
+            "dtc": "P0500",
+            "meaning": "Vehicle Speed Sensor Malfunction",
+            "module": "Tyre pressure monitoring system(TPMS)",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0500 indicates that there is an issue with the vehicle speed sensor. This may cause the speedometer to not work properly and can also cause issues with the transmission shifting."
+            ],
+            "causes": [
+                "Faulty vehicle speed sensor",
+                "Damaged or corroded wiring connections to the sensor",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty vehicle speed sensor",
+                "Check and repair any damaged or corroded wiring connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Speedometer not working or giving incorrect readings",
+                "Transmission shifting issues",
+                "Illuminated check engine light"
+            ]
+        },
+        {
+            "dtc": "P0123",
+            "meaning": "Throttle/Pedal Position Sensor/Switch A Circuit High Input",
+            "module": "Immobilizer",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0123 indicates that there is an issue with the circuit that controls the throttle position sensor or switch for pedal A. This may cause the engine to run poorly or not start at all."
+            ],
+            "causes": [
+                "Faulty throttle position sensor or switch",
+                "Short circuit in the wiring or connections",
+                "Loose or corroded electrical connections",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty throttle position sensor or switch",
+                "Check and repair any damaged wiring or connections",
+                "Tighten or clean any loose or corroded electrical connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Reduced engine power or acceleration",
+                "Illuminated check engine light",
+                "Difficulty starting the engine",
+                "Stalling or rough idling"
+            ]
+        },
+        {
+            "dtc": "P0123",
+            "meaning": "Throttle/Pedal Position Sensor/Switch A Circuit High Input",
+            "module": "HVAC",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0123 indicates that there is an issue with the circuit that controls the throttle position sensor or switch for pedal A. This may cause the engine to run poorly or not start at all."
+            ],
+            "causes": [
+                "Faulty throttle position sensor or switch",
+                "Short circuit in the wiring or connections",
+                "Loose or corroded electrical connections",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty throttle position sensor or switch",
+                "Check and repair any damaged wiring or connections",
+                "Tighten or clean any loose or corroded electrical connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Reduced engine power or acceleration",
+                "Illuminated check engine light",
+                "Difficulty starting the engine",
+                "Stalling or rough idling"
+            ]
+        },
+        {
+            "dtc": "P0505",
+            "meaning": "Idle Control System Malfunction",
+            "module": "HVAC",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0505 indicates that there is an issue with the Idle Control System. This may cause the engine to perform poorly at an idle or stall altogether."
+            ],
+            "causes": [
+                "Malfunctioning Idle Air Control (IAC) valve",
+                "Dirty or clogged throttle body",
+                "Vacuum leaks in the intake manifold or hoses",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the Idle Air Control (IAC) valve",
+                "Clean or replace the throttle body",
+                "Check and repair any vacuum leaks in the intake manifold or hoses",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Engine stalls or runs poorly at an idle",
+                "Illuminated check engine light",
+                "Fluctuating idle speed",
+                "Rough idle or stalling when coming to a stop"
+            ]
+        },
+        {
+            "dtc": "P0500",
+            "meaning": "Vehicle Speed Sensor Malfunction",
+            "module": "HVAC",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0500 indicates that there is an issue with the vehicle speed sensor. This may cause the speedometer to not work properly and can also cause issues with the transmission shifting."
+            ],
+            "causes": [
+                "Faulty vehicle speed sensor",
+                "Damaged or corroded wiring connections to the sensor",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty vehicle speed sensor",
+                "Check and repair any damaged or corroded wiring connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Speedometer not working or giving incorrect readings",
+                "Transmission shifting issues",
+                "Illuminated check engine light"
+            ]
+        },
+        {
+            "dtc": "P0123",
+            "meaning": "Throttle/Pedal Position Sensor/Switch A Circuit High Input",
+            "module": "Others",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0123 indicates that there is an issue with the circuit that controls the throttle position sensor or switch for pedal A. This may cause the engine to run poorly or not start at all."
+            ],
+            "causes": [
+                "Faulty throttle position sensor or switch",
+                "Short circuit in the wiring or connections",
+                "Loose or corroded electrical connections",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty throttle position sensor or switch",
+                "Check and repair any damaged wiring or connections",
+                "Tighten or clean any loose or corroded electrical connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Reduced engine power or acceleration",
+                "Illuminated check engine light",
+                "Difficulty starting the engine",
+                "Stalling or rough idling"
+            ]
+        },
+        {
+            "dtc": "P0505",
+            "meaning": "Idle Control System Malfunction",
+            "module": "Others",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0505 indicates that there is an issue with the Idle Control System. This may cause the engine to perform poorly at an idle or stall altogether."
+            ],
+            "causes": [
+                "Malfunctioning Idle Air Control (IAC) valve",
+                "Dirty or clogged throttle body",
+                "Vacuum leaks in the intake manifold or hoses",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the Idle Air Control (IAC) valve",
+                "Clean or replace the throttle body",
+                "Check and repair any vacuum leaks in the intake manifold or hoses",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Engine stalls or runs poorly at an idle",
+                "Illuminated check engine light",
+                "Fluctuating idle speed",
+                "Rough idle or stalling when coming to a stop"
+            ]
+        },
+        {
+            "dtc": "P0500",
+            "meaning": "Vehicle Speed Sensor Malfunction",
+            "module": "Others",
+            "status": "Current",
+            "descriptions": [
+                "The fault code P0500 indicates that there is an issue with the vehicle speed sensor. This may cause the speedometer to not work properly and can also cause issues with the transmission shifting."
+            ],
+            "causes": [
+                "Faulty vehicle speed sensor",
+                "Damaged or corroded wiring connections to the sensor",
+                "Failed engine control module (ECM)"
+            ],
+            "solutions": [
+                "Replace the faulty vehicle speed sensor",
+                "Check and repair any damaged or corroded wiring connections",
+                "Replace the engine control module (ECM) if necessary"
+            ],
+            "symptoms": [
+                "Speedometer not working or giving incorrect readings",
+                "Transmission shifting issues",
+                "Illuminated check engine light"
+            ]
+        }
+    ],
+    "battery_voltage": 12.5
+}
